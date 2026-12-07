@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#153a32"><link rel="icon" href="/icon.png">
+  <title>Капля · Полив томатов</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="frame">
+  <aside class="rail">
+    <a class="brand" href="#water"><i class="brand-mark" aria-hidden="true"></i>Капля</a>
+    <nav id="nav" aria-label="Разделы пульта">
+      <a href="#water"><i data-i="drop"></i>Полив</a><a href="#charts"><i data-i="chart"></i>Графики</a>
+      <a href="#plan"><i data-i="calendar"></i>План</a><a href="#log"><i data-i="journal"></i>Журнал</a><a href="#setup"><i data-i="sliders"></i>Наладка</a>
+    </nav>
+    <div class="rail-foot"><span class="rail-line"></span>Томатная теплица</div>
+  </aside>
+  <main>
+    <div class="topline"><span class="compact-brand"><i class="brand-mark" aria-hidden="true"></i>Капля</span><span class="desktop-label">Томатная теплица</span><span class="tag">Симулятор</span><span class="online" id="online" role="status">Подключение…</span></div>
+    <header class="page-head"><div><h1 id="page-title">Полив томатов</h1><p id="subtitle">Поливные зоны и подача воды</p></div><label class="zone-select" id="zone-choice"><span id="zone-purpose">Зона управления</span><select id="zone" disabled></select></label></header>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <aside class="fault-banner" id="fault-banner" hidden><strong id="fault-title"></strong><p id="fault-detail"></p></aside>
+    <section id="water" class="view">
+      <div class="overview-grid">
+        <article class="console">
+          <div class="console-line"><span data-i="drop"></span><span id="console-state">Ожидание данных</span></div>
+          <h2 id="console-name">Поливная зона</h2>
+          <div class="console-metrics">
+            <div><span>Текущий расход</span><b id="rate">—</b> <small>л/мин</small></div>
+            <div><span>За сегодня</span><b id="today">—</b> <small>л</small></div>
+          </div>
+          <div class="limit-line"><span id="limit-note">Суточный лимит</span><strong id="limit-val">—</strong></div><div class="limit-track"><i id="limit-fill"></i></div><p class="soil-state" id="soil-state">Показания грунта ожидаются</p>
+        </article>
+        <article class="panel control">
+          <h2>Ручной полив</h2>
+          <form id="start-form"><label for="dose">Подать воды, л</label>
+            <div class="dose-box"><button type="button" class="step" id="less" aria-label="Уменьшить порцию">−</button><input id="dose" type="number" step="0.01" min="0.1" max="50000" required value="2"><button type="button" class="step" id="more" aria-label="Увеличить порцию">+</button></div>
+            <button type="submit" class="primary" id="start" disabled><i data-i="play"></i>Запустить полив</button>
+          </form>
+          <div id="running" hidden><p id="active-name"></p><strong id="run-amt"></strong><div class="progress"><i id="run-fill"></i></div><button id="stop" type="button" class="stop" disabled>Остановить полив</button></div>
+          <p class="note" id="water-note">Показания расходомера рассчитаны моделью.</p>
+        </article>
+      </div>
+      <article class="panel zones-panel"><div class="panel-heading"><h2>Зоны теплицы</h2><span class="small-muted" id="zone-count"></span></div><div id="zone-grid" class="zone-grid"></div></article>
+      <article class="panel"><div class="panel-heading"><h2>Последние события</h2><a href="#log" class="text-link">Весь журнал →</a></div><div id="recent"></div></article>
+    </section>
+    <section id="charts" class="view" hidden>
+      <article class="panel chart-panel"><div class="panel-heading"><h2>Подача воды</h2><label class="small-field">Данные<select id="chart-source"><option value="station">Работа станции</option><option value="example">Учебный пример</option></select></label></div>
+        <div class="chart-toolbar"><div class="seg" id="chart-mode" role="group" aria-label="Вид графика"><button type="button" data-mode="days" aria-pressed="true">По дням</button><button type="button" data-mode="zones" aria-pressed="false">По зонам</button></div><label class="chart-label">Период<select id="chart-period"><option value="7">7 дней</option><option value="30">30 дней</option></select></label><label class="chart-label">Зона<select id="chart-zone"></select></label></div>
+        <div class="chart-total"><div><span class="eyebrow" id="chart-measure">Подано за период</span><strong id="chart-sum">—</strong></div><span class="small-muted" id="chart-date"></span></div>
+        <div id="chart-empty" class="empty" hidden><b>Пока нет поливов за этот период</b><p>Запусти цикл в выбранной зоне или посмотри учебную историю.</p><button class="outline" type="button" id="show-example">Открыть учебный пример</button></div>
+        <div id="plot-wrap" hidden><div class="plot"><div id="yaxis"></div><div id="bars"></div></div><div class="chart-readout" id="chart-readout" aria-live="polite"></div></div>
+        <p class="note" id="source-note"></p><button class="outline csv" type="button" id="export" disabled>Скачать CSV</button>
+      </article><kaplya-trends></kaplya-trends>
+    </section>
+    <section id="plan" class="view" hidden><article class="panel form-panel">
+      <div class="panel-heading"><h2>Ежедневные циклы</h2><span class="small-muted" id="plan-zone"></span></div>
+      <form id="plan-form"><label class="check-line"><input id="schedule-enabled" type="checkbox">Поливать по расписанию</label>
+        <label>Время запусков, до 12 в сутки<input id="schedule-time" type="text" required placeholder="06:30, 09:00, 13:15" autocomplete="off"></label>
+        <label>Порция каждого цикла, л<input id="schedule-liters" required type="number" min="0.1" max="50000" step="0.01"></label>
+        <p class="note" id="timezone"></p><p class="note">Зоны работают по одной. Если в это время идёт другой цикл, плановый запуск будет пропущен и записан в журнал.</p><button type="submit" class="primary" id="save-plan" disabled>Сохранить расписание</button>
+      </form></article></section>
+    <section id="log" class="view" hidden><article class="panel"><div class="panel-heading"><h2>События станции</h2><label class="small-field">Показать<select id="log-zone"><option value="all">Все зоны</option></select></label></div><div id="journal"></div></article></section>
+    <section id="setup" class="view" hidden><div class="setup-grid">
+      <article class="panel form-panel"><h2>Параметры зоны</h2><form id="setup-form">
+        <label>Название<input id="zone-name" required maxlength="40" autocomplete="off"></label>
+        <label>Номинальный расход, л/мин<input id="zone-rate" required type="number" min="0.1" max="1000" step="0.01"></label>
+        <div class="form-pair"><label>Лимит цикла, л<input id="cycle-limit" required type="number" min="0.1" max="50000" step="0.01"></label><label>Суточный лимит, л<input id="day-limit" required type="number" min="0.1" max="100000" step="0.01"></label></div>
+        <p class="note">Для стенда задай пробные значения. На объекте расход калибруют по объёму воды и времени на каждой зоне.</p><button type="submit" class="primary" id="save-zone" disabled>Сохранить параметры</button>
+      </form></article>
+      <article class="panel faults-panel"><h2>Испытание защит</h2><p class="small-muted">Состояние общего источника воды для всех виртуальных зон.</p>
+        <div id="fault-actions"><button type="button" class="test" data-fault="empty">Смоделировать пустой бак</button><button type="button" class="test" data-fault="noFlow">Смоделировать отсутствие потока</button><button type="button" class="outline" data-fault="none">Восстановить подачу</button></div>
+      </article>
+      <article class="panel form-panel soil-panel"><div class="panel-heading"><h2>Допуск по влажности</h2><span class="small-muted">Виртуальный датчик</span></div>
+        <form id="soil-form"><label class="check-line"><input id="soil-enabled" type="checkbox">Учитывать влажность выбранной зоны</label><div class="form-pair"><label>Порог остановки, %<input id="soil-threshold" type="number" step="any" min="0" max="100" required></label><label>Показание модели, %<input id="soil-reading" type="number" step="any" min="0" max="100" placeholder="Нет данных"></label></div>
+        <p class="note">При значении на пороге или выше полив блокируется. Пустое показание имитирует обрыв. На объекте порог подбирают для субстрата, датчика и растений.</p><button class="primary" type="submit" id="save-soil" disabled>Сохранить условие</button></form>
+        <div class="soil-actions"><button class="outline" type="button" data-soil="dry">Сухо</button><button class="outline" type="button" data-soil="wet">Влажно</button><button class="outline" type="button" data-soil="disconnect">Обрыв</button></div><p class="note">Проверки меняют показание с сохранёнными настройками.</p>
+      </article></div></section>
+    <footer><span id="last-sync">Ожидание ответа станции</span><span>Виртуальные клапаны и расходомер</span></footer>
+  </main>
+</div>
+<dialog id="confirm"><form method="dialog"><h2>Запустить полив?</h2><p id="confirm-info"></p><div class="dialog-actions"><button class="outline" value="cancel">Отмена</button><button class="primary" value="start">Запустить</button></div></form></dialog>
+<script type="module" src="/trends.mjs"></script><script type="module" src="/app.mjs"></script>
+</body></html>

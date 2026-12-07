@@ -1,0 +1,58 @@
+<div id="pr103-first-cycle">
+  <style>
+    #pr103-first-cycle { display:grid;gap:calc(var(--font-size-base) * .75) }
+    #pr103-first-cycle .lamp { display:inline-block;width:1em;height:1em;border-radius:50%;border:1px solid var(--foreground);background:var(--muted) }
+    #pr103-first-cycle .lamp.active { background:var(--viz-series-1) }
+  </style>
+  <h3>Один цикл ПР103 по шагам</h3>
+  <label class="form-label">Сценарий
+    <select class="form-select"><option>Полив на 60 секунд</option><option>Пуск без разрешения</option><option>Остановка кнопкой</option><option>Разрешение истекло</option></select>
+  </label>
+  <div class="viz-row" aria-live="polite"><span class="lamp" aria-hidden="true"></span><strong data-out></strong><span class="tabular-nums" data-state></span></div>
+  <p data-event aria-live="polite"></p>
+  <div class="viz-controls"><button type="button" class="btn" data-back>Назад</button><button type="button" class="btn btn-primary" data-next>Следующий шаг</button><span data-index class="text-small tabular-nums"></span></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('pr103-first-cycle');
+  const pick = root.querySelector('select');
+  const back = root.querySelector('[data-back]');
+  const next = root.querySelector('[data-next]');
+  const init = [0, 'Красная кнопка отпущена. DI1 = 1, DI2 = 0, CMD = 0.'];
+  const arm = [4, 'Нажимаем и отпускаем зелёную кнопку. Началось двухминутное окно для одной команды.'];
+  const run = [1, 'Приходит CMD = 1. Контроллер включает DO1 и запускает отсчёт времени.'];
+  const reset = [0, 'Записываем CMD = 0. Контроллер готов принять новое местное разрешение.'];
+  const cases = [
+    [init, arm, run, [1,'Повторная запись CMD = 1 во время подачи. Первый отсчёт продолжается.'],[2,'Прошло около 60 с с момента включения. DO1 выключен, завершение видно до сброса CMD.'], reset],
+    [init, [3, 'Приходит CMD = 1 без нажатия зелёной кнопки. Контроллер отклоняет команду.'],reset,arm,run],
+    [init,arm,run,[3,'Нажимаем красную кнопку. Её контакт обесточивает ветвь, а ПР видит DI1 = 0.'],[3,'Отпускаем красную кнопку. Пока CMD = 1, повторного пуска нет.'],reset],
+    [init,arm,[0,'Прошло больше 120 с без команды. Контроллер вернулся в ожидание.'],[3,'Запоздалый CMD = 1 отклонён.'],reset]
+  ];
+  let scenario = 0, pos = 0;
+  function draw() {
+    const steps = cases[scenario];
+    const [code, msg] = steps[pos];
+    root.querySelector('[data-event]').textContent = msg;
+    root.querySelector('[data-out]').textContent = code === 1 ? 'DO1 = 1 · лампа горит' : 'DO1 = 0 · лампа погашена';
+    root.querySelector('.lamp').classList.toggle('active',code === 1);
+    root.querySelector('[data-state]').textContent = 'STATE = '+code;
+    root.querySelector('[data-index]').textContent = (pos+1)+' / '+steps.length;
+    pick.selectedIndex = scenario;
+    back.disabled = pos === 0;
+    next.disabled = pos === steps.length-1;
+  }
+  function save() {
+    window.openai?.setWidgetState?.({modelContent:{scenario,step:pos},privateContent:null})?.catch(()=>{});
+  }
+  function restore(value) {
+    const s = value?.modelContent;
+    if (!s || !Number.isInteger(s.scenario) || !cases[s.scenario] || !Number.isInteger(s.step) || !cases[s.scenario][s.step]) return;
+    scenario = s.scenario; pos = s.step;
+  }
+  pick.addEventListener('change',()=>{scenario = pick.selectedIndex;pos = 0;draw();save()});
+  back.addEventListener('click',()=>{if(pos>0){pos--;draw();save()}});
+  next.addEventListener('click',()=>{if(pos<cases[scenario].length-1){pos++;draw();save()}});
+  restore(window.openai?.widgetState);draw();
+  window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);draw()});
+})();
+</script>

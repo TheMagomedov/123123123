@@ -1,0 +1,82 @@
+{
+  "workbook": "outputs/\u041f\u043e\u043b\u0438\u0432-2-\u0433\u0430/02-\u0421\u043c\u0435\u0442\u0430-\u0438-\u0438\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u044f.xlsx",
+  "expected": "Helvetica Neue",
+  "pass": true,
+  "checked": {
+    "titleRanges": 3,
+    "theme": 2,
+    "normal": 1,
+    "worksheets": 3,
+    "cells": 891,
+    "ordinaryTableRows": 25
+  },
+  "titleRanges": {
+    "\u0421\u043c\u0435\u0442\u0430!B2:O2": {
+      "expectedColumns": 14,
+      "missing": [],
+      "extendsTo": []
+    },
+    "\u0420\u0430\u0441\u0445\u043e\u0434!B2:D2": {
+      "expectedColumns": 3,
+      "missing": [],
+      "extendsTo": []
+    },
+    "\u0418\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u0435 \u0437\u043e\u043d\u044b!B2:E2": {
+      "expectedColumns": 4,
+      "missing": [],
+      "extendsTo": []
+    }
+  },
+  "gutters": {
+    "\u0421\u043c\u0435\u0442\u0430": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "\u0420\u0430\u0441\u0445\u043e\u0434": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    },
+    "\u0418\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u0435 \u0437\u043e\u043d\u044b": {
+      "A": {
+        "storedWidth": "2.83203125",
+        "excelWidth": 2.0,
+        "hidden": false
+      }
+    }
+  },
+  "resultBodies": {},
+  "periodHeaders": {},
+  "supportingLabels": {},
+  "neutralHeaders": [],
+  "centerValues": {},
+  "authoredProse": {},
+  "stackedText": {},
+  "decisionFontSizes": {
+    "\u0421\u043c\u0435\u0442\u0430": {
+      "bodySizePt": 10,
+      "checkedCells": 473
+    },
+    "\u0420\u0430\u0441\u0445\u043e\u0434": {
+      "bodySizePt": 10,
+      "checkedCells": 38
+    },
+    "\u0418\u0441\u043f\u044b\u0442\u0430\u043d\u0438\u0435 \u0437\u043e\u043d\u044b": {
+      "bodySizePt": 10,
+      "checkedCells": 20
+    }
+  },
+  "violations": {},
+  "examples": {},
+  "coverGeometry": {},
+  "scope": "Saved Latin typography on worksheet cells and standard charts. Title spans are caller-specified; immediate neighbors are checked. Rendering, installed fonts, external templates and non-Latin fallback are outside this check.",
+  "printLayout": {
+    "pass": true,
+    "mismatchedParts": []
+  }
+}

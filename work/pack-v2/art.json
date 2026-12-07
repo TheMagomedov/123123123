@@ -1,0 +1,192 @@
+{
+  "rows": {
+    "h": [
+      [
+        "Самотёк в сборе",
+        "Путь от поднятой ёмкости до земли в горшке. Высоту отсчитывают от поверхности воды до капельницы.",
+        "A",
+        "wide side view of the entire simple gravity kit on a bright enclosed balcony, water in a 5L translucent container secured on a high anchored shelf, black hose descending to a manual quarter turn tap and a single emitter over a potted young tomato at floor level; show the generous vertical distance in composition, no electronics"
+      ],
+      [
+        "Врезка в стенку бака",
+        "Прокладка и ровная стенка бака отвечают за герметичность. Место соединения должно оставаться доступным.",
+        "A",
+        "close photographic detail of installing a plastic bulkhead tank outlet into the flat lower side of an empty frosted water container, gasket flat against surface, a spare washer and retaining nut on the wooden work surface; hands inspect the parts, no brass electric valve"
+      ],
+      [
+        "Разборный фильтр",
+        "Вынутую сетку можно промыть. Посмотри, куда ставится уплотнение колбы.",
+        "A",
+        "an open small irrigation inline strainer, screen mesh cylinder outside its transparent bowl on a clean white saucer, O-ring kept beside housing, worker rinsing the small removable mesh with a small squeeze bottle over basin, close shot"
+      ],
+      [
+        "Капельница у корня",
+        "У самотечной капельницы вода падает рядом с растением. Проверь подачу при низком уровне бака.",
+        "A",
+        "extreme macro of a water droplet suspended from the lip of a small simple black gravity irrigation emitter at the edge of a clay pot with textured brown soil beside the green tomato stem, side sunlight, surface in focus, one single emitter"
+      ],
+      [
+        "Два контрольных пролива",
+        "Сравни объёмы за одинаковое время при полном и почти пустом баке.",
+        "A",
+        "laboratory style still life of two matching small graduated cylinders on a home bench, visibly unequal low water menisci, a simple analog stopwatch and black microtube nearby, neutral wall, comparison of two gravity runs, no human readable labels or overlays"
+      ],
+      [
+        "Две площадки весов",
+        "Один конец балки опирается на основание. Второй несёт верхнюю площадку, которой нужен свободный ход.",
+        "B",
+        "low side perspective of an assembled single-point aluminum bar load cell with two oval cutouts, mounted as a cantilever between two small flat birch weighing plates using spacers, fixed to lower plate at left end and upper plate at right end only, clear gap along length, four slack colored sensor wires, visually precise mechanics, no other project items"
+      ],
+      [
+        "Калибровка весов",
+        "Пустая площадка задаёт ноль. Гиря с известной массой задаёт масштаб измерения.",
+        "B",
+        "close overhead photograph of a 100 gram satin stainless calibration mass being placed at the center of the small square weigh platform by finger and thumb, empty graduated cylinder set aside, HX711 green board visible out of focus far at back on dry workbench"
+      ],
+      [
+        "Прямодействующий клапан",
+        "Для поднятого бака нужен клапан, допускающий нулевой перепад давления. Исполнение и напряжение сверяют по паспорту.",
+        "B",
+        "carefully staged studio macro of an unpowered miniature directly acting brass irrigation solenoid valve, two horizontal opposed threaded ports, black vertical coil and right angle DIN connector, with the two loose matching thread adapters beside it, partly connected black irrigation hose; no legible branding, no wiring diagram"
+      ],
+      [
+        "Поплавок уровня",
+        "При падении уровня поплавок меняет состояние контакта. Это проверяют до запуска полива.",
+        "B",
+        "profile closeup through a clear training reservoir half filled, a single white vertical reed float switch mounted near the lower tank wall on a small bracket, simple small cylindrical sliding float around a vertical stem at the waterline, the two thin wires led up over lid away from wet area, documentary realism"
+      ],
+      [
+        "Мини-ПК и контроллер",
+        "Мини-ПК ведёт журнал. По USB команда доходит до ESP32, которая управляет дозой.",
+        "B",
+        "dry area of a domestic irrigation bench, matte black fanless x86 mini desktop and USB cable going to a compact gray controller enclosure with visible ESP32 through a clear screwed cover; no water or exposed mains, practical cable strain relief; documentary, eye level"
+      ],
+      [
+        "Горшок на весах",
+        "Площадка взвешивает горшок вместе с блюдцем и дренажом. Капельная трубка висит на отдельной опоре.",
+        "B",
+        "single potted young tomato and all of its terracotta saucer sitting fully on a square scale platform, the drip tube hangs free from a separate clamped upright above the pot without resting on it, space between scale and surroundings, entire pot well within image"
+      ],
+      [
+        "Насос из нижнего бака",
+        "Насосная версия переносит воду из ёмкости внизу. Выход трубки подвешен над приёмником.",
+        "C",
+        "wide cutaway-like real side photograph of a peristaltic irrigation bench inside an open utility shelf with reservoir below, a single small enclosed low voltage peristaltic pump mounted above the reservoir, translucent tubing leading up from the tank through pump head then to free hanging outlet over one measuring cup on the table, no gravitational upper tank"
+      ],
+      [
+        "Ролики и сменная трубка",
+        "Ролики последовательно пережимают мягкую трубку. Изношенную трубку заменяют и повторяют проверку дозы.",
+        "C",
+        "fine macro photo of a real small 12V peristaltic pump with front lid removed on a dry workbench and power unplugged. A three-roller rotor compresses a single soft silicone tube around the curved track; a spare U-shaped section of silicone tube is beside the pump head, no liquid or exposed wiring, carefully manufactured ivory polymer and stainless steel"
+      ],
+      [
+        "Сигнальная и силовая части",
+        "В насосной версии отдельно подбирают источник постоянного тока, силовой ключ и защиту двигателя.",
+        "C",
+        "editorial top-down parts layout for a 12 volt DC peristaltic rig on muted birch, one small enclosed desktop-style DC supply with barrel jack, separately an assembled low voltage DC MOSFET module, cartridge fuse in insulated holder, a small flyback diode, unconnected DC motor pump head, compact ESP controller. Distinct unconnected objects, no exposed mains, no imaginary pin names"
+      ],
+      [
+        "Проверка остановки насоса",
+        "После выключения наблюдай за мениском и концом трубки. Продолжающееся течение исказит порцию.",
+        "C",
+        "finished miniature peristaltic pump stopped on a home rig, a human operator examining a small clear graduated cylinder at eye height as the short outlet above it hangs in air with a visible gap, a second empty waste tray beneath and the pump on shelf, no pouring stream, face out of frame"
+      ]
+    ],
+    "g": [
+      [
+        "Одна грунтовая теплица",
+        "Проследи путь воды от бака у входа до последней капельницы в ряду.",
+        "Т1",
+        "wide interior of a modest Russian dacha polycarbonate tunnel greenhouse with two rows of tomatoes in soil and black drip tubing on the soil, one elevated opaque irrigation barrel by the entrance, early morning natural light, no industrial pump"
+      ],
+      [
+        "Замер подачи источника",
+        "Для предварительной оценки засекут время заполнения известного объёма. Замер повторяют при рабочей нагрузке.",
+        "Т1",
+        "documentary close shot in a greenhouse utility bay, clear water from a source tap flowing into a calibrated plastic bucket, operator holds a stopwatch with an unreadable face, focus on the meniscus and the stream, small pipe not a giant fire hose"
+      ],
+      [
+        "Промывка конца линии",
+        "На конце ряда оставляют доступный выпуск для промывки. Сброс направляют в сборную ёмкость.",
+        "Т1",
+        "kneeling worker's gloved hand releases an end flush valve on a black polyethylene lateral at the end of a soil tomato bed, a short clear stream exits into a small bucket, textured earth and row behind, documentary medium detail"
+      ],
+      [
+        "Сравнение капельниц",
+        "Подачу сравнивают в начале, середине и конце ряда за один и тот же интервал.",
+        "Т1",
+        "four identical clear graduated sample cups placed below separate greenhouse dripper outlets on a clean test row, liquid levels similar but not identical, camera low along the row to convey spacing, thin feeder tubes, no spurious pipes"
+      ],
+      [
+        "Насосная станция",
+        "Центробежный насос подбирают по расходу зоны и требуемому напору в рабочей точке.",
+        "Т2",
+        "clean farm service room, small horizontal multistage irrigation pump and its electric motor mounted coaxially on a steel base, motor fan guard at rear, suction pipe and supported discharge pipe visible, closed electrical connection box, not fertiliser dosing equipment"
+      ],
+      [
+        "Фильтр и два манометра",
+        "Два манометра показывают давление до и после фильтра. Сравнение помогает заметить загрязнение.",
+        "Т2",
+        "real close view of one agricultural black disc filter between inlet and outlet of blue polyethylene mainline, with two distinct round analog pressure gauges connected to separate tapping points either side of filter body, no readable exact numbers, natural utility shed illumination"
+      ],
+      [
+        "Коллектор с клапанами",
+        "Каждая независимо управляемая ветвь получает свой клапан. На узле оставляют место для обслуживания.",
+        "Т2",
+        "medium frontal photograph of a pipe manifold distributing from one black header to four separate parallel irrigation zone branches, each branch has one distinct matching solenoid valve with black coil and connector, tidy electrical conduit, realistic spacing, industrial tomato greenhouse pump room"
+      ],
+      [
+        "Расходомер на магистрали",
+        "При последовательном поливе показания общего прибора можно отнести к открытой зоне. Для одновременных зон потребуются отдельные измерения.",
+        "Т2",
+        "isolated detail of an inline industrial flanged electronic flow meter in a straight horizontal irrigation pipe run, horizontal straight approach pipe and downstream pipe, field display tilted away so no fake text, orderly greenhouse service aisle, outer angle shows pipe supports"
+      ],
+      [
+        "Давление в конце ряда",
+        "Дальний ряд проверяют при работающей зоне. Такое измерение учитывает потери в сети.",
+        "Т2",
+        "technician in greenhouse checking a single portable pressure gauge temporarily attached at the far end of a small irrigation lateral near tomato plants, closeup of gloved hand and test fitting, realistic low-pressure gauge without legible value"
+      ],
+      [
+        "Полевой шкаф управления",
+        "Полевой контроллер опрашивает датчики и управляет зоной. Мини-ПК хранит историю и настройки.",
+        "Т3",
+        "dedicated closed gray industrial control cabinet in dry section of a commercial greenhouse utility building, through a clear upper door neat DIN rail PLC and a few spaced I/O modules are visible, below are sealed cable glands, another small x86 edge computer on a nearby dry rack, no exposed mains and no display text"
+      ],
+      [
+        "Масштаб двух гектаров",
+        "План рядов и длины труб нужны до расчёта восьми зон. Граница зоны привязана к гидравлике.",
+        "Т3",
+        "oblique aerial documentary photo of a contiguous commercial glass tomato greenhouse block about two hectares in an agricultural landscape, rows subtly visible through glazing, separate utility building and water storage nearby, no map overlays, cold clear light"
+      ],
+      [
+        "Магистраль и ответвление",
+        "Для обслуживания секции нужны видимый маршрут трубы, запорный кран и доступный проход.",
+        "Т3",
+        "low-angle industrial architectural photograph down a long commercial tomato greenhouse service avenue, supported large black PE irrigation header along one side with one real tee and isolation valve feeding a row, trellised red tomatoes receding far behind, no people, no loose water"
+      ],
+      [
+        "Дренаж субстратного мата",
+        "Собирай отдельно воду из капельницы и дренаж контрольного мата за один период.",
+        "Т3",
+        "commercial tomato growbags of coco substrate on elevated metal gutters, a white bag with dripper stakes visible, a dedicated short gutter outlet draining into a graduated collection jug below and adjacent small separate catch cup for a dripper, close image at plant base, no fertilizer branding"
+      ],
+      [
+        "Датчик в грунте",
+        "Датчик ставят в представительной части корневой зоны. Его показания сверяют с состоянием грунта и реальной подачей.",
+        "Т1 / Т2",
+        "side close documentary photo of a farm technician inserting an encapsulated soil moisture probe with three short stainless rods into the root zone of a soil-grown greenhouse tomato beside one drip emitter; face out of frame, soil and probe contact clear, no UI"
+      ],
+      [
+        "Обслуживание резервуара",
+        "Запас воды и уровень проверяют по рабочему расходу и графику. Обслуживание удобно планировать между зонами.",
+        "Т3",
+        "wide sunlit interior of commercial horticulture water room with a large covered cylindrical galvanized water storage tank, fixed fill plumbing and a protected level sensor cable, tidy access aisle, a small technician standing beside tank for scale, sprinkler-free, realistic engineering facility"
+      ]
+    ]
+  },
+  "style": {
+    "h": "Photorealistic natural editorial product photography for a Russian-language practical handbook on household tomato irrigation. New single standalone landscape 3:2 photograph, real scale, diffuse cool daylight, pale wood and warm neutrals, modern modest home workshop, sharply defined educational subject, optically plausible materials. No diagrams, no borders, no logos, no overprinted words or watermarks, no collage. ",
+    "g": "Photorealistic natural editorial field photography for a Russian practical handbook on tomato greenhouse drip irrigation. New single standalone 3:2 landscape photograph, credible horticultural engineering, documentary and professional, restrained daylight palette, no overlays, logos, engineering drawings, labels or watermarks. "
+  }
+}

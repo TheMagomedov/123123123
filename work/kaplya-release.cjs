@@ -1,0 +1,10 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const encoderScope = {};
+vm.runInNewContext(fs.readFileSync('work/kaplya-stations/public/assets/qrcode.js','utf8'), encoderScope);
+const url = process.argv[2];
+const qr = encoderScope.qrcode(0,'M');
+qr.addData(url);
+qr.make();
+const n=qr.getModuleCount();
+fs.writeFileSync('work/kaplya-qa/launch-matrix.json', JSON.stringify(Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>Number(qr.isDark(i,j))))));

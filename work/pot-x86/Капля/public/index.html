@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#163e31"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Капля · Пульт полива</title>
+<link rel="icon" href="/pot/icon.png"><link rel="apple-touch-icon" href="/pot/icon.png"><link rel="manifest" href="/pot/app.webmanifest"><link rel="stylesheet" href="/pot/style.css">
+</head><body>
+<header class="topbar"><div class="shell header-layout">
+<a href="#overview" class="brand" aria-label="Капля, обзор"><i class="mark" aria-hidden="true"></i>Капля</a>
+<nav class="tabs" aria-label="Разделы"><button type="button" class="active" data-tab="overview">Обзор</button><button type="button" data-tab="plan">Расписание</button><button type="button" data-tab="history">Журнал</button></nav>
+<span class="demopill">Симулятор</span></div></header>
+<main class="shell">
+<div id="message" role="status" aria-live="polite" hidden class="notice"></div>
+<section class="view" id="overview">
+<div class="heading"><h1>Пульт полива</h1><p class="sub">Домашняя станция · 1 зона</p></div>
+<article class="hero"><div class="hero-inner"><span class="overline">Зона 01</span><h2>Мой цветок</h2><span class="state-pill" id="pumpStatus">Подключение…</span></div></article>
+<div class="dashboard">
+<section class="card watercard"><div class="card-head"><h2>Ручной полив</h2></div>
+<p class="eyebrow">Объём порции</p>
+<div class="stepper dose"><button class="iconbtn" type="button" id="minus" aria-label="Уменьшить порцию">−</button><output><b id="dose">50</b> <small>мл</small></output><button class="iconbtn" type="button" id="plus" aria-label="Увеличить порцию">+</button></div>
+<div class="presets" role="group" aria-label="Быстрый выбор порции"><button class="chip" data-dose="25">25 мл</button><button class="chip active" data-dose="50">50 мл</button><button class="chip" data-dose="100">100 мл</button><button class="chip" data-dose="150">150 мл</button></div>
+<button id="water" type="button" class="primary" disabled>Запустить полив</button>
+<div id="progressWrap" hidden><div class="bar"><i id="progress"></i></div><p id="runDetail" class="sub"></p></div>
+</section>
+<div class="tiles">
+<section class="card metric-card"><div class="card-head"><h2>Влажность грунта</h2></div><div class="metric"><span id="moisture">—</span> <small>%</small></div><div class="bar"><i id="soilBar"></i></div></section>
+<section class="card metric-card"><div class="card-head"><h2>Вода в баке</h2></div><div class="metric"><span id="tank">—</span> <small>мл</small></div><div class="bar"><i id="tankBar"></i></div><p class="sub">Ёмкость 1 000 мл</p></section>
+</div></div>
+<section class="card wide"><div class="card-head"><h2>Проверка защиты</h2></div><p class="sub">Опустоши виртуальный бак во время полива. Подача остановится, а событие появится в журнале.</p><div class="actions"><button type="button" class="secondary" id="empty">Опустошить бак</button><button type="button" class="secondary" id="refill">Наполнить бак</button></div></section>
+</section>
+<section class="view" id="plan" hidden><div class="heading"><h1>Расписание</h1><p class="sub">Ежедневный полив одной зоны</p></div>
+<form id="planForm" class="card settings"><div class="card-head"><h2>Ежедневный полив</h2><label class="toggle"><input id="enabled" type="checkbox"> Включён</label></div>
+<div class="fieldgrid"><label>Время<input id="time" type="time" required value="08:00"></label><label>Порция, мл<input id="planDose" type="number" step="1" min="10" max="150" value="50" required></label></div>
+<label>Часовой пояс<select id="zone"></select></label><p class="sub" id="planSummary"></p><button class="primary" type="submit" id="savePlan">Сохранить расписание</button></form></section>
+<section class="view" id="history" hidden><div class="heading"><h1>Журнал станции</h1><p class="sub">Запуски, остановки, дозы и срабатывания защиты</p></div><section class="card"><div class="card-head"><h2>Последние события</h2></div><ol class="journal-list" id="list"></ol></section></section>
+<footer class="foot"><span id="sync">Подключаем демостанцию…</span><span>Показания расчётные · оборудование не подключено</span></footer>
+</main><script type="module" src="/pot/app.mjs"></script></body></html>
